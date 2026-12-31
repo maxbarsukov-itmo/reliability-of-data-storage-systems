@@ -1,0 +1,662 @@
+{
+  "started": "2026-12-31T10:34:11.446312800Z",
+  "finished": "2026-12-31T10:35:14.915082400Z",
+  "java": "21.0.3",
+  "kotlin": "2.2.21",
+  "os": "Windows 10",
+  "timingMs": {
+    "heartbeat": 100,
+    "electionMin": 550,
+    "electionMax": 1000,
+    "clientTimeout": 2200
+  },
+  "rpcTimeoutMs": 450,
+  "observationMs": 2200,
+  "trials": [
+    {
+      "scenario": "follower-crash",
+      "size": 3,
+      "round": 1,
+      "unavailable": [
+        0
+      ],
+      "before": {
+        "id": 2,
+        "role": "LEADER",
+        "term": 1,
+        "leader": 2,
+        "commit": 2,
+        "last": 2,
+        "ready": true
+      },
+      "elected": {
+        "id": 2,
+        "role": "LEADER",
+        "term": 1,
+        "leader": 2,
+        "commit": 2,
+        "last": 2,
+        "ready": true
+      },
+      "leaderMs": 5,
+      "writeMs": 17,
+      "samples": 20,
+      "rejectedCodes": [],
+      "restored": {
+        "id": 2,
+        "role": "LEADER",
+        "term": 1,
+        "leader": 2,
+        "commit": 3,
+        "last": 3,
+        "ready": true
+      },
+      "verifiedKeys": 2,
+      "delayMs": 0
+    },
+    {
+      "scenario": "leader-crash",
+      "size": 3,
+      "round": 1,
+      "unavailable": [
+        2
+      ],
+      "before": {
+        "id": 2,
+        "role": "LEADER",
+        "term": 1,
+        "leader": 2,
+        "commit": 4,
+        "last": 4,
+        "ready": true
+      },
+      "elected": {
+        "id": 1,
+        "role": "LEADER",
+        "term": 2,
+        "leader": 1,
+        "commit": 5,
+        "last": 5,
+        "ready": true
+      },
+      "leaderMs": 838,
+      "writeMs": 848,
+      "samples": 21,
+      "rejectedCodes": [],
+      "restored": {
+        "id": 1,
+        "role": "LEADER",
+        "term": 2,
+        "leader": 1,
+        "commit": 6,
+        "last": 6,
+        "ready": true
+      },
+      "verifiedKeys": 2,
+      "delayMs": 0
+    },
+    {
+      "scenario": "quorum-loss-restart-one",
+      "size": 3,
+      "round": 1,
+      "unavailable": [
+        1,
+        0
+      ],
+      "before": {
+        "id": 1,
+        "role": "LEADER",
+        "term": 2,
+        "leader": 1,
+        "commit": 7,
+        "last": 7,
+        "ready": true
+      },
+      "elected": {
+        "id": 2,
+        "role": "LEADER",
+        "term": 6,
+        "leader": 2,
+        "commit": 8,
+        "last": 8,
+        "ready": true
+      },
+      "leaderMs": 649,
+      "writeMs": 658,
+      "samples": 21,
+      "rejectedCodes": [
+        409
+      ],
+      "restored": {
+        "id": 2,
+        "role": "LEADER",
+        "term": 6,
+        "leader": 2,
+        "commit": 9,
+        "last": 9,
+        "ready": true
+      },
+      "verifiedKeys": 3,
+      "delayMs": 0
+    },
+    {
+      "scenario": "leader-crash",
+      "size": 3,
+      "round": 1,
+      "unavailable": [
+        2
+      ],
+      "before": {
+        "id": 2,
+        "role": "LEADER",
+        "term": 6,
+        "leader": 2,
+        "commit": 10,
+        "last": 10,
+        "ready": true
+      },
+      "elected": {
+        "id": 0,
+        "role": "LEADER",
+        "term": 7,
+        "leader": 0,
+        "commit": 11,
+        "last": 11,
+        "ready": true
+      },
+      "leaderMs": 1107,
+      "writeMs": 1350,
+      "samples": 20,
+      "rejectedCodes": [],
+      "restored": {
+        "id": 0,
+        "role": "LEADER",
+        "term": 7,
+        "leader": 0,
+        "commit": 12,
+        "last": 12,
+        "ready": true
+      },
+      "verifiedKeys": 3,
+      "delayMs": 120
+    },
+    {
+      "scenario": "rpc-timeout-recovery",
+      "size": 3,
+      "round": 1,
+      "unavailable": [
+        0
+      ],
+      "before": {
+        "id": 0,
+        "role": "LEADER",
+        "term": 7,
+        "leader": 0,
+        "commit": 13,
+        "last": 13,
+        "ready": true
+      },
+      "elected": {
+        "id": 2,
+        "role": "LEADER",
+        "term": 10,
+        "leader": 2,
+        "commit": 14,
+        "last": 14,
+        "ready": true
+      },
+      "leaderMs": 202,
+      "writeMs": 209,
+      "samples": 21,
+      "rejectedCodes": [
+        409,
+        409
+      ],
+      "restored": {
+        "id": 2,
+        "role": "LEADER",
+        "term": 10,
+        "leader": 2,
+        "commit": 15,
+        "last": 15,
+        "ready": true
+      },
+      "verifiedKeys": 3,
+      "delayMs": 1200
+    },
+    {
+      "scenario": "partition",
+      "size": 3,
+      "round": 1,
+      "unavailable": [
+        2
+      ],
+      "before": {
+        "id": 2,
+        "role": "LEADER",
+        "term": 10,
+        "leader": 2,
+        "commit": 16,
+        "last": 16,
+        "ready": true
+      },
+      "elected": {
+        "id": 0,
+        "role": "LEADER",
+        "term": 11,
+        "leader": 0,
+        "commit": 17,
+        "last": 17,
+        "ready": true
+      },
+      "leaderMs": 738,
+      "writeMs": 748,
+      "samples": 21,
+      "rejectedCodes": [
+        503,
+        503
+      ],
+      "restored": {
+        "id": 1,
+        "role": "LEADER",
+        "term": 15,
+        "leader": 1,
+        "commit": 19,
+        "last": 19,
+        "ready": true
+      },
+      "verifiedKeys": 3,
+      "delayMs": 0
+    },
+    {
+      "scenario": "restart-all",
+      "size": 3,
+      "round": 1,
+      "unavailable": [
+        0,
+        1,
+        2
+      ],
+      "before": {
+        "id": 1,
+        "role": "LEADER",
+        "term": 15,
+        "leader": 1,
+        "commit": 20,
+        "last": 20,
+        "ready": true
+      },
+      "elected": {
+        "id": 0,
+        "role": "LEADER",
+        "term": 16,
+        "leader": 0,
+        "commit": 22,
+        "last": 22,
+        "ready": true
+      },
+      "leaderMs": 1314,
+      "writeMs": 1328,
+      "samples": 20,
+      "rejectedCodes": [],
+      "restored": {
+        "id": 0,
+        "role": "LEADER",
+        "term": 16,
+        "leader": 0,
+        "commit": 23,
+        "last": 23,
+        "ready": true
+      },
+      "verifiedKeys": 5,
+      "delayMs": 0
+    },
+    {
+      "scenario": "follower-crash",
+      "size": 5,
+      "round": 1,
+      "unavailable": [
+        4
+      ],
+      "before": {
+        "id": 3,
+        "role": "LEADER",
+        "term": 1,
+        "leader": 3,
+        "commit": 2,
+        "last": 2,
+        "ready": true
+      },
+      "elected": {
+        "id": 3,
+        "role": "LEADER",
+        "term": 1,
+        "leader": 3,
+        "commit": 2,
+        "last": 2,
+        "ready": true
+      },
+      "leaderMs": 7,
+      "writeMs": 18,
+      "samples": 20,
+      "rejectedCodes": [],
+      "restored": {
+        "id": 3,
+        "role": "LEADER",
+        "term": 1,
+        "leader": 3,
+        "commit": 3,
+        "last": 3,
+        "ready": true
+      },
+      "verifiedKeys": 2,
+      "delayMs": 0
+    },
+    {
+      "scenario": "leader-crash",
+      "size": 5,
+      "round": 1,
+      "unavailable": [
+        3
+      ],
+      "before": {
+        "id": 3,
+        "role": "LEADER",
+        "term": 1,
+        "leader": 3,
+        "commit": 4,
+        "last": 4,
+        "ready": true
+      },
+      "elected": {
+        "id": 1,
+        "role": "LEADER",
+        "term": 2,
+        "leader": 1,
+        "commit": 5,
+        "last": 5,
+        "ready": true
+      },
+      "leaderMs": 817,
+      "writeMs": 826,
+      "samples": 21,
+      "rejectedCodes": [],
+      "restored": {
+        "id": 1,
+        "role": "LEADER",
+        "term": 2,
+        "leader": 1,
+        "commit": 6,
+        "last": 6,
+        "ready": true
+      },
+      "verifiedKeys": 2,
+      "delayMs": 0
+    },
+    {
+      "scenario": "leader-crash",
+      "size": 5,
+      "round": 1,
+      "unavailable": [
+        1,
+        3
+      ],
+      "before": {
+        "id": 1,
+        "role": "LEADER",
+        "term": 2,
+        "leader": 1,
+        "commit": 7,
+        "last": 7,
+        "ready": true
+      },
+      "elected": {
+        "id": 4,
+        "role": "LEADER",
+        "term": 3,
+        "leader": 4,
+        "commit": 8,
+        "last": 8,
+        "ready": true
+      },
+      "leaderMs": 673,
+      "writeMs": 681,
+      "samples": 21,
+      "rejectedCodes": [],
+      "restored": {
+        "id": 4,
+        "role": "LEADER",
+        "term": 3,
+        "leader": 4,
+        "commit": 9,
+        "last": 9,
+        "ready": true
+      },
+      "verifiedKeys": 2,
+      "delayMs": 0
+    },
+    {
+      "scenario": "quorum-loss-restart-one",
+      "size": 5,
+      "round": 1,
+      "unavailable": [
+        4,
+        0,
+        1
+      ],
+      "before": {
+        "id": 4,
+        "role": "LEADER",
+        "term": 3,
+        "leader": 4,
+        "commit": 10,
+        "last": 10,
+        "ready": true
+      },
+      "elected": {
+        "id": 3,
+        "role": "LEADER",
+        "term": 7,
+        "leader": 3,
+        "commit": 11,
+        "last": 11,
+        "ready": true
+      },
+      "leaderMs": 707,
+      "writeMs": 716,
+      "samples": 20,
+      "rejectedCodes": [
+        409,
+        409
+      ],
+      "restored": {
+        "id": 3,
+        "role": "LEADER",
+        "term": 7,
+        "leader": 3,
+        "commit": 12,
+        "last": 12,
+        "ready": true
+      },
+      "verifiedKeys": 3,
+      "delayMs": 0
+    },
+    {
+      "scenario": "leader-crash",
+      "size": 5,
+      "round": 1,
+      "unavailable": [
+        3
+      ],
+      "before": {
+        "id": 3,
+        "role": "LEADER",
+        "term": 7,
+        "leader": 3,
+        "commit": 13,
+        "last": 13,
+        "ready": true
+      },
+      "elected": {
+        "id": 4,
+        "role": "LEADER",
+        "term": 12,
+        "leader": 4,
+        "commit": 14,
+        "last": 14,
+        "ready": true
+      },
+      "leaderMs": 4413,
+      "writeMs": 4649,
+      "samples": 21,
+      "rejectedCodes": [],
+      "restored": {
+        "id": 4,
+        "role": "LEADER",
+        "term": 12,
+        "leader": 4,
+        "commit": 15,
+        "last": 15,
+        "ready": true
+      },
+      "verifiedKeys": 3,
+      "delayMs": 120
+    },
+    {
+      "scenario": "rpc-timeout-recovery",
+      "size": 5,
+      "round": 1,
+      "unavailable": [
+        4
+      ],
+      "before": {
+        "id": 4,
+        "role": "LEADER",
+        "term": 12,
+        "leader": 4,
+        "commit": 16,
+        "last": 16,
+        "ready": true
+      },
+      "elected": {
+        "id": 3,
+        "role": "LEADER",
+        "term": 16,
+        "leader": 3,
+        "commit": 17,
+        "last": 17,
+        "ready": true
+      },
+      "leaderMs": 518,
+      "writeMs": 527,
+      "samples": 20,
+      "rejectedCodes": [
+        409,
+        409,
+        409,
+        409
+      ],
+      "restored": {
+        "id": 3,
+        "role": "LEADER",
+        "term": 16,
+        "leader": 3,
+        "commit": 18,
+        "last": 18,
+        "ready": true
+      },
+      "verifiedKeys": 3,
+      "delayMs": 1200
+    },
+    {
+      "scenario": "partition",
+      "size": 5,
+      "round": 1,
+      "unavailable": [
+        3,
+        0
+      ],
+      "before": {
+        "id": 3,
+        "role": "LEADER",
+        "term": 16,
+        "leader": 3,
+        "commit": 19,
+        "last": 19,
+        "ready": true
+      },
+      "elected": {
+        "id": 1,
+        "role": "LEADER",
+        "term": 17,
+        "leader": 1,
+        "commit": 20,
+        "last": 20,
+        "ready": true
+      },
+      "leaderMs": 816,
+      "writeMs": 824,
+      "samples": 20,
+      "rejectedCodes": [
+        503,
+        503
+      ],
+      "restored": {
+        "id": 2,
+        "role": "LEADER",
+        "term": 22,
+        "leader": 2,
+        "commit": 22,
+        "last": 22,
+        "ready": true
+      },
+      "verifiedKeys": 3,
+      "delayMs": 0
+    },
+    {
+      "scenario": "restart-all",
+      "size": 5,
+      "round": 1,
+      "unavailable": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "before": {
+        "id": 2,
+        "role": "LEADER",
+        "term": 22,
+        "leader": 2,
+        "commit": 23,
+        "last": 23,
+        "ready": true
+      },
+      "elected": {
+        "id": 2,
+        "role": "LEADER",
+        "term": 23,
+        "leader": 2,
+        "commit": 25,
+        "last": 25,
+        "ready": true
+      },
+      "leaderMs": 1699,
+      "writeMs": 1715,
+      "samples": 20,
+      "rejectedCodes": [],
+      "restored": {
+        "id": 2,
+        "role": "LEADER",
+        "term": 23,
+        "leader": 2,
+        "commit": 26,
+        "last": 26,
+        "ready": true
+      },
+      "verifiedKeys": 5,
+      "delayMs": 0
+    }
+  ]
+}

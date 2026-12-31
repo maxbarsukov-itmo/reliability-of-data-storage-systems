@@ -1,0 +1,39 @@
+x-node: &node
+  image: raft-kv:local
+  build: .
+  init: true
+
+x-members: &members "n0:8080,n1:8080,n2:8080,n3:8080,n4:8080"
+
+services:
+  n0:
+    <<: *node
+    command: ["0", *members, "/data"]
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["node0:/data"]
+  n1:
+    <<: *node
+    command: ["1", *members, "/data"]
+    ports: ["127.0.0.1:8081:8080"]
+    volumes: ["node1:/data"]
+  n2:
+    <<: *node
+    command: ["2", *members, "/data"]
+    ports: ["127.0.0.1:8082:8080"]
+    volumes: ["node2:/data"]
+  n3:
+    <<: *node
+    command: ["3", *members, "/data"]
+    ports: ["127.0.0.1:8083:8080"]
+    volumes: ["node3:/data"]
+  n4:
+    <<: *node
+    command: ["4", *members, "/data"]
+    ports: ["127.0.0.1:8084:8080"]
+    volumes: ["node4:/data"]
+volumes:
+  node0:
+  node1:
+  node2:
+  node3:
+  node4:
