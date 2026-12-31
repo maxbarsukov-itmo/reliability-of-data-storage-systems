@@ -10,7 +10,8 @@ import java.util.concurrent.Executors
 class HttpApi(
     private val raft: Raft,
     private val transport: PeerTransport,
-    private val experiments: Boolean
+    private val experiments: Boolean,
+    private val docs: Swagger
 ) {
     fun start(address: InetSocketAddress) {
         val server = HttpServer.create(address, 64)
@@ -28,6 +29,7 @@ class HttpApi(
     }
 
     private fun handle(exchange: HttpExchange) {
+        if (docs.handle(exchange)) return
         val path = exchange.requestURI.path
         val result = try {
             route(exchange, path)

@@ -9,10 +9,15 @@ kotlin { jvmToolchain(21) }
 
 dependencies {
     implementation("com.google.code.gson:gson:2.13.2")
+    runtimeOnly("org.webjars:swagger-ui:5.29.5")
     testImplementation("junit:junit:4.13.2")
 }
 
 application { mainClass.set("raftkv.MainKt") }
+
+distributions.main {
+    contents { from("LICENSE") }
+}
 
 tasks.test {
     systemProperty("node.classpath", sourceSets.main.get().runtimeClasspath.asPath)

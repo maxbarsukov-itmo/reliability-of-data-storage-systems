@@ -1,0 +1,132 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Raft KV",
+    "version": "1.0.0",
+    "description": "Состояние можно запросить у любого узла. Операции с ключами выполняет лидер."
+  },
+  "tags": [
+    { "name": "Кластер" },
+    { "name": "Хранилище" }
+  ],
+  "paths": {
+    "/status": {
+      "get": {
+        "tags": ["Кластер"],
+        "operationId": "getStatus",
+        "summary": "Узнать роль узла и состояние журнала",
+        "description": "Локальный снимок состояния. Поле ready показывает, что лидер подтвердил запись своего срока. Для каждого чтения лидер дополнительно проверяет связь с большинством.",
+        "responses": {
+          "200": {
+            "description": "Состояние выбранного узла",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Status" },
+                "example": { "id": 2, "role": "LEADER", "term": 4, "leader": 2, "commit": 12, "last": 12, "ready": true }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/kv/{key}": {
+      "parameters": [
+        {
+          "name": "key",
+          "in": "path",
+          "required": true,
+          "description": "Ключ длиной до 256 кодовых единиц UTF-16.",
+          "schema": { "type": "string", "minLength": 1, "maxLength": 256 },
+          "example": "city"
+        }
+      ],
+      "put": {
+        "tags": ["Хранилище"],
+        "operationId": "putValue",
+        "summary": "Записать или заменить значение",
+        "description": "Введите обычный текст без кавычек, до 65 536 байт в UTF-8. Успешный ответ содержит индекс подтверждённой команды.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "text/plain": { "schema": { "type": "string" }, "example": "Санкт-Петербург" }
+          }
+        },
+        "responses": {
+          "200": { "$ref": "#/components/responses/Committed" },
+          "400": { "$ref": "#/components/responses/Invalid" },
+          "409": { "$ref": "#/components/responses/NotLeader" },
+          "503": { "$ref": "#/components/responses/UnknownWrite" }
+        }
+      },
+      "get": {
+        "tags": ["Хранилище"],
+        "operationId": "getValue",
+        "summary": "Прочитать значение",
+        "description": "Лидер запрашивает свежие подтверждения от большинства. Для существующего ключа с пустой строкой возвращается 200 с пустым телом.",
+        "responses": {
+          "200": {
+            "description": "Значение ключа",
+            "content": { "text/plain": { "schema": { "type": "string" }, "example": "Санкт-Петербург" } }
+          },
+          "400": { "$ref": "#/components/responses/Invalid" },
+          "404": {
+            "description": "Ключ отсутствует",
+            "content": { "text/plain": { "schema": { "type": "string" }, "example": "missing" } }
+          },
+          "409": { "$ref": "#/components/responses/NotLeader" },
+          "503": {
+            "description": "Не удалось подтвердить полномочия лидера",
+            "content": { "text/plain": { "schema": { "type": "string" }, "example": "quorum unavailable" } }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Хранилище"],
+        "operationId": "deleteValue",
+        "summary": "Удалить ключ",
+        "description": "Команда записывается в журнал, даже если ключ уже отсутствовал.",
+        "responses": {
+          "200": { "$ref": "#/components/responses/Committed" },
+          "400": { "$ref": "#/components/responses/Invalid" },
+          "409": { "$ref": "#/components/responses/NotLeader" },
+          "503": { "$ref": "#/components/responses/UnknownWrite" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Status": {
+        "type": "object",
+        "required": ["id", "role", "term", "leader", "commit", "last", "ready"],
+        "properties": {
+          "id": { "type": "integer", "minimum": 0, "description": "Номер узла" },
+          "role": { "type": "string", "enum": ["FOLLOWER", "CANDIDATE", "LEADER"] },
+          "term": { "type": "integer", "format": "int64", "minimum": 0, "description": "Текущий срок полномочий" },
+          "leader": { "type": "integer", "minimum": -1, "description": "Номер лидера или −1, если лидер неизвестен" },
+          "commit": { "type": "integer", "minimum": 0, "description": "Последний подтверждённый индекс" },
+          "last": { "type": "integer", "minimum": 0, "description": "Последний локальный индекс" },
+          "ready": { "type": "boolean", "description": "Лидер подтвердил команду своего срока" }
+        }
+      }
+    },
+    "responses": {
+      "Committed": {
+        "description": "Большинство сохранило команду, лидер применил её",
+        "content": { "text/plain": { "schema": { "type": "string" }, "example": "committed=13" } }
+      },
+      "Invalid": {
+        "description": "Проверьте длину ключа, размер и кодировку значения",
+        "content": { "text/plain": { "schema": { "type": "string" }, "example": "invalid request" } }
+      },
+      "NotLeader": {
+        "description": "Запрос попал на ведомый узел или кандидата. Значение −1 означает, что лидер неизвестен.",
+        "content": { "text/plain": { "schema": { "type": "string" }, "example": "leader=2" } }
+      },
+      "UnknownWrite": {
+        "description": "Исход записи неизвестен. Сначала прочитайте значение у действующего лидера.",
+        "content": { "text/plain": { "schema": { "type": "string" }, "example": "write outcome unknown" } }
+      }
+    }
+  }
+}

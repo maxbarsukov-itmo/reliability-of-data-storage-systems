@@ -2,6 +2,8 @@ x-node: &node
   image: raft-kv:local
   build: .
   init: true
+  environment:
+    RAFT_UI_PORTS: "8080,8081,8082,8083,8084"
 
 x-members: &members "n0:8080,n1:8080,n2:8080,n3:8080,n4:8080"
 
